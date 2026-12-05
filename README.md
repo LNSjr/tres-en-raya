@@ -11,14 +11,19 @@ Juego de tres en raya (tic-tac-toe) en HTML, CSS y JavaScript sin dependencias n
 - Teclado: cada casilla es un botón y se navega con las flechas. `aria-live` en el estado.
 - Sin `fetch`, sin claves, sin cookies: son tres ficheros estáticos.
 
-## Dónde vive
+## Dónde está publicado (las dos, sin login)
 
-- Repo: este.
-- Publicado (privado, detrás del login de Cloudflare Access de la casa):
-  https://tresenraya.lnsjr.com — servido por el servicio `vistas-previas` de la máquina,
-  desde `~/proyectos/taller/previews/tresenraya.lnsjr.com/`.
+| Dirección | Quién sirve | Nota |
+|---|---|---|
+| https://tresenraya.lnsjr.com | servicio `vistas-previas` de la máquina | IP de Cloudflare: **cae con el bloqueo de LaLiga** |
+| https://lnsjr.github.io/tres-en-raya/ | GitHub Pages (rama `main`, raíz) | IP de GitHub: aguanta el bloqueo |
 
-Republicar tras un cambio:
+Las dos sirven exactamente los mismos ficheros. El repo es **público** porque GitHub Pages no admite
+repos privados en el plan gratuito.
+
+## Republicar tras un cambio
+
+lnsjr.com (copia servida por `vistas-previas`):
 
 ```bash
 rsync -a --delete index.html estilo.css app.js \
@@ -27,3 +32,5 @@ printf 'rama main · commit %s · tres en raya\n' "$(git rev-parse --short HEAD)
   > ~/proyectos/taller/previews/tresenraya.lnsjr.com/.nota.txt
 python3 ~/proyectos/taller/tools/vistas-previas/indice.py
 ```
+
+GitHub Pages se republica solo con `git push` a `main` (~1 min de compilación).
