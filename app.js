@@ -97,6 +97,7 @@ const SVG_O = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
 
 const el = {
   tablero: document.getElementById('tablero'),
+  sub: document.getElementById('sub'),
   estado: document.getElementById('estado'),
   linea: document.getElementById('linea'),
   lineaTrazo: document.getElementById('linea-trazo'),
@@ -290,6 +291,9 @@ function conectarControles() {
       partida.modo = b.dataset.modo;
       activar(b.parentElement, b);
       el.niveles.classList.toggle('oculto', partida.modo !== 'cpu');
+      el.sub.textContent = partida.modo === 'cpu'
+        ? 'Tú eres la X. Tres en línea y ganas.'
+        : 'Dos jugadores, por turnos. Tres en línea y ganas.';
       partida.puntos = { X: 0, O: 0, E: 0 };
       nuevaPartida();
     });
