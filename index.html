@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres en raya</title>
+<meta name="description" content="Tres en raya contra el ordenador o para dos personas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="pantalla">
+
+  <header class="cabecera">
+    <h1>Tres en raya</h1>
+    <p class="sub">Tú eres la X. Tres en línea y ganas.</p>
+  </header>
+
+  <section class="marcador" aria-label="Marcador">
+    <div class="marcador__lado" id="lado-x">
+      <span class="marcador__quien">Tú</span>
+      <span class="marcador__puntos" id="puntos-x">0</span>
+    </div>
+    <div class="marcador__lado marcador__lado--empate">
+      <span class="marcador__quien">Empates</span>
+      <span class="marcador__puntos" id="puntos-e">0</span>
+    </div>
+    <div class="marcador__lado" id="lado-o">
+      <span class="marcador__quien">Ordenador</span>
+      <span class="marcador__puntos" id="puntos-o">0</span>
+    </div>
+  </section>
+
+  <p class="estado" id="estado" aria-live="polite">Te toca.</p>
+
+  <div class="tablero-caja">
+    <div class="tablero" id="tablero" role="group" aria-label="Tablero de tres en raya"></div>
+    <svg class="linea" id="linea" viewBox="0 0 300 300" aria-hidden="true">
+      <line id="linea-trazo" x1="0" y1="0" x2="0" y2="0"></line>
+    </svg>
+  </div>
+
+  <div class="controles">
+
+    <div class="segmentado" role="radiogroup" aria-label="Modo de juego">
+      <button type="button" class="segmentado__opcion activo" data-modo="cpu" role="radio" aria-checked="true">Contra el ordenador</button>
+      <button type="button" class="segmentado__opcion" data-modo="dos" role="radio" aria-checked="false">Dos jugadores</button>
+    </div>
+
+    <div class="segmentado" id="niveles" role="radiogroup" aria-label="Dificultad del ordenador">
+      <button type="button" class="segmentado__opcion" data-nivel="facil" role="radio" aria-checked="false">Fácil</button>
+      <button type="button" class="segmentado__opcion" data-nivel="normal" role="radio" aria-checked="false">Normal</button>
+      <button type="button" class="segmentado__opcion activo" data-nivel="imposible" role="radio" aria-checked="true">Imposible</button>
+    </div>
+
+    <button type="button" class="boton" id="reiniciar">Nueva partida</button>
+  </div>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
